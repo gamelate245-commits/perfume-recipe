@@ -10,7 +10,8 @@ const LINE =
 
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// The gate requires 1-280 characters; fail loudly instead of submitting an invalid entry.
+// The gate requires 1-280 characters in one short recipe; fail loudly
+// instead of submitting an invalid entry.
 const charCount = [...LINE].length;
 if (charCount < 1 || charCount > 280) {
   throw new Error(`entry.txt must be 1-280 characters, got ${charCount}`);
